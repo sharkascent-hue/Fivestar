@@ -88,7 +88,7 @@ body.nav-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,rgba(124,194,67,.25),transparent 45%),radial-gradient(circle at 10% 90%,rgba(242,182,50,.12),transparent 40%)}
 .leaf{position:absolute;width:60px;height:60px;opacity:.14;fill:var(--lime);animation:drift linear infinite}
 @keyframes drift{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,820px);gap:60px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(2.5rem,5.6vw,4.6rem);margin:18px 0 20px}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero .eyebrow{color:var(--lime)}
