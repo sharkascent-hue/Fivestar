@@ -1,8 +1,10 @@
-# Five Star Home Improvement
+# Outer City Roofing
 
-Website for Five Star Home Improvement, a family-run garden, landscaping and home improvement business in Dublin.
+Website for Outer City Roofing, a roofing contractor in Dublin.
 
-- Phone: +353 85 118 4881
-- Email: Fivestarhomeimprovements701@gmail.com
+- Phone: 085 118 4881
+- Email: Outercityroofing@gmail.com
 
-Open `index.html` in a browser to view it. Project photos are in `assets/work/`.
+The pages are generated: edit `_src/build.py` (services, photos, contact details) and run
+`python3 _src/build.py` to rebuild. Styles are in `assets/styles.css`, scripts in `assets/site.js`.
+Job photos are in `assets/work/`.
