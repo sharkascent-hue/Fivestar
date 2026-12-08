@@ -16,7 +16,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden;font-size:17px}
-body.loading{overflow:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -46,29 +45,7 @@ h3{font-size:1.5rem}
 .btn-wa svg,.i-fill{fill:#fff;stroke:none}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
 
-/* Intro */
-#intro{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;z-index:200;will-change:transform;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--navy-700),var(--navy-950) 72%);transition:transform 1s cubic-bezier(.77,0,.18,1)}
-#intro.done{transform:translateY(-100%)}
-.intro-inner{text-align:center;padding:16px;width:min(520px,88vw)}
-.intro-house{width:min(320px,78vw);height:auto;display:block;margin:0 auto 18px;overflow:visible}
-.intro-house .ln{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1s ease forwards}
-.intro-house .walls{animation-delay:.15s}
-.intro-house .door{animation-delay:.55s;stroke-width:3}
-.intro-house .win{animation-delay:.65s;stroke-width:3;stroke:#ffb766}
-.intro-house .chimney{fill:#fff;opacity:0;animation:show .4s 1.75s ease forwards}
-.intro-house .roofbase{fill:rgba(255,255,255,.06)}
-.intro-house .row rect{fill:#e9eef8;stroke:#0c214c;stroke-width:1.2}
-.intro-house .row rect:nth-child(3n){fill:#c9d4ea}
-.intro-house .row{opacity:0;animation:tileDrop .5s ease-out forwards;will-change:transform,opacity}
-.intro-house .ridge{fill:none;stroke:var(--orange);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw .7s 1.95s ease-out forwards}
-@keyframes tileDrop{from{opacity:0;transform:translateY(-40px)}60%{opacity:1}to{opacity:1;transform:translateY(0)}}
-@keyframes show{to{opacity:1}}
-.intro-logo{width:min(420px,84vw);margin:0 auto;opacity:0;transform:translateY(20px);animation:logoIn .9s 2.25s ease-out forwards;will-change:transform,opacity}
-.intro-bar{width:200px;height:3px;background:rgba(255,255,255,.15);margin:26px auto 0;border-radius:3px;overflow:hidden}
-.intro-bar i{display:block;height:100%;width:0;background:var(--orange);animation:load 3.3s .1s ease-in-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@keyframes logoIn{to{opacity:1;transform:translateY(0)}}
-@keyframes load{to{width:100%}}
 @keyframes fadeIn{to{opacity:1}}
 
 /* Top bar + header */

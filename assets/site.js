@@ -2,17 +2,6 @@
   var body=document.body;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // intro (home page only, once per visit)
-  var intro=document.getElementById('intro');
-  if(intro){
-    var shown=false; try{shown=sessionStorage.getItem('ocr-intro')==='1'}catch(e){}
-    setTimeout(function(){
-      intro.classList.add('done'); body.classList.remove('loading');
-      setTimeout(function(){intro.remove()},1100);
-      try{sessionStorage.setItem('ocr-intro','1')}catch(e){}
-    },(reduce||shown)?250:3600);
-  }
-
   // hero slideshow
   var slides=document.querySelectorAll('.slide');
   if(slides.length>1&&!reduce){
