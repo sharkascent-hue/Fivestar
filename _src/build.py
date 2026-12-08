@@ -199,8 +199,8 @@ def head(title, desc, path, extra_schema=None):
 <meta property="og:image" content="{SITE}/assets/og-image.jpg">
 <meta name="geo.region" content="IE-D">
 <meta name="geo.placename" content="Dublin">
-<link rel="icon" type="image/png" href="/assets/favicon-ie.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon-ie.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -214,8 +214,7 @@ def header(active):
         cur = ' aria-current="page"' if active == key else ''
         return f'<li><a href="{href}"{cur}>{label}</a></li>'
     svc_active = ' is-active' if active in SVC or active == 'services' else ''
-    return f'''<div class="tricolour" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="topbar"><div class="wrap topbar-in">
+    return f'''<div class="topbar"><div class="wrap topbar-in">
   <span class="tb-area">{icon('i-pin')}Roofing across Dublin &amp; surrounding areas · Free quotes</span>
   <span class="tb-links"><a href="mailto:{EMAIL}">{icon('i-mail')}{EMAIL}</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener">{icon('i-wa')}WhatsApp</a></span>
 </div></div>
@@ -236,6 +235,7 @@ def header(active):
     </nav>
     <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
+  <div class="tricolour" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 '''
 
