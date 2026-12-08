@@ -299,25 +299,34 @@ def footer():
 '''
 
 def intro_svg():
-    # house + roof tiles laid row by row, chimney rises, ridge glints, then the logo
-    apex, eave_y, left, right = (160, 34), 118, 38, 282
+    # house draws in, roof tiles drop row by row, chimney appears, ridge glints, then the logo.
+    # Tiles are pre-trimmed to the roof shape (no clipPath) and only opacity/translate are animated,
+    # which renders smoothly on iOS Safari.
+    apex_x, apex_y, eave_y, left, right, th, tw = 160, 34, 118, 38, 282, 14, 22
+    def half(y):  # half-width of the roof at height y
+        return (y - apex_y) / (eave_y - apex_y) * (right - left) / 2
     rows = []
-    th = 14
-    for r, y in enumerate(range(eave_y - th, apex[1] - 2, -th)):
-        tiles = []
-        off = 0 if r % 2 == 0 else 11
-        for x in range(left - 22 + off, right, 22):
-            tiles.append(f'<rect x="{x}" y="{y}" width="21" height="{th - 1}" rx="2"/>')
-        rows.append(f'<g class="row" style="animation-delay:{0.9 + r * 0.16:.2f}s">{"".join(tiles)}</g>')
-    return f"""<svg class="intro-house" viewBox="0 0 320 200" aria-hidden="true">
-  <defs><clipPath id="roofclip"><path d="M{left} {eave_y} L{apex[0]} {apex[1]} L{right} {eave_y} Z"/></clipPath></defs>
+    for r, y in enumerate(range(eave_y - th, apex_y - 1, -th)):
+        hw = half(y + th)                          # width at the bottom of this row
+        x0, x1 = apex_x - hw, apex_x + hw
+        off = 0 if r % 2 == 0 else tw / 2
+        tiles, x = [], x0 - off
+        while x < x1:
+            a_, b_ = max(x, x0), min(x + tw - 1, x1)
+            if b_ - a_ > 2:
+                tiles.append(f'<rect x="{a_:.1f}" y="{y}" width="{b_ - a_:.1f}" height="{th - 1}" rx="2"/>')
+            x += tw
+        rows.append(f'<g class="row r{r}">{"".join(tiles)}</g>')
+    delays = ''.join(f'.intro-house .r{r}{{animation-delay:{0.9 + r * 0.16:.2f}s}}' for r in range(len(rows)))
+    return f"""<style>{delays}</style><svg class="intro-house" viewBox="0 0 320 200" aria-hidden="true">
   <path class="ln ground" d="M10 186 H310"/>
   <path class="ln walls" d="M58 118 V186 H262 V118"/>
   <path class="ln door" d="M146 186 V150 H174 V186"/>
   <path class="ln win" d="M84 138 h28 v22 h-28 z M208 138 h28 v22 h-28 z"/>
   <rect class="chimney" x="208" y="40" width="22" height="46"/>
-  <g clip-path="url(#roofclip)">{''.join(rows)}</g>
-  <path class="ridge" d="M{left} {eave_y} L{apex[0]} {apex[1]} L{right} {eave_y}"/>
+  <path class="roofbase" d="M{left} {eave_y} L{apex_x} {apex_y} L{right} {eave_y} Z"/>
+  {''.join(rows)}
+  <path class="ridge" d="M{left} {eave_y} L{apex_x} {apex_y} L{right} {eave_y}"/>
 </svg>"""
 
 INTRO = f'''<div id="intro" aria-hidden="true">
