@@ -199,8 +199,8 @@ def head(title, desc, path, extra_schema=None):
 <meta property="og:image" content="{SITE}/assets/og-image.jpg">
 <meta name="geo.region" content="IE-D">
 <meta name="geo.placename" content="Dublin">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/favicon-ie.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-ie.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -214,7 +214,8 @@ def header(active):
         cur = ' aria-current="page"' if active == key else ''
         return f'<li><a href="{href}"{cur}>{label}</a></li>'
     svc_active = ' is-active' if active in SVC or active == 'services' else ''
-    return f'''<div class="topbar"><div class="wrap topbar-in">
+    return f'''<div class="tricolour" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="topbar"><div class="wrap topbar-in">
   <span class="tb-area">{icon('i-pin')}Roofing across Dublin &amp; surrounding areas · Free quotes</span>
   <span class="tb-links"><a href="mailto:{EMAIL}">{icon('i-mail')}{EMAIL}</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener">{icon('i-wa')}WhatsApp</a></span>
 </div></div>
@@ -297,9 +298,31 @@ def footer():
 </html>
 '''
 
+def intro_svg():
+    # house + roof tiles laid row by row, chimney rises, ridge glints, then the logo
+    apex, eave_y, left, right = (160, 34), 118, 38, 282
+    rows = []
+    th = 14
+    for r, y in enumerate(range(eave_y - th, apex[1] - 2, -th)):
+        tiles = []
+        off = 0 if r % 2 == 0 else 11
+        for x in range(left - 22 + off, right, 22):
+            tiles.append(f'<rect x="{x}" y="{y}" width="21" height="{th - 1}" rx="2"/>')
+        rows.append(f'<g class="row" style="animation-delay:{0.9 + r * 0.16:.2f}s">{"".join(tiles)}</g>')
+    return f"""<svg class="intro-house" viewBox="0 0 320 200" aria-hidden="true">
+  <defs><clipPath id="roofclip"><path d="M{left} {eave_y} L{apex[0]} {apex[1]} L{right} {eave_y} Z"/></clipPath></defs>
+  <path class="ln ground" d="M10 186 H310"/>
+  <path class="ln walls" d="M58 118 V186 H262 V118"/>
+  <path class="ln door" d="M146 186 V150 H174 V186"/>
+  <path class="ln win" d="M84 138 h28 v22 h-28 z M208 138 h28 v22 h-28 z"/>
+  <rect class="chimney" x="208" y="40" width="22" height="46"/>
+  <g clip-path="url(#roofclip)">{''.join(rows)}</g>
+  <path class="ridge" d="M{left} {eave_y} L{apex[0]} {apex[1]} L{right} {eave_y}"/>
+</svg>"""
+
 INTRO = f'''<div id="intro" aria-hidden="true">
   <div class="intro-inner">
-    <svg class="intro-roof" viewBox="0 0 220 120"><path d="M10 100 L110 20 L210 100"/><path d="M150 52 V28 H172 V70"/><path d="M60 100 V70 M160 100 V70"/></svg>
+    {intro_svg()}
     <img class="intro-logo" src="/assets/logo-white.png" alt="">
     <div class="intro-bar"><i></i></div>
   </div>
@@ -330,24 +353,47 @@ def page_hero(eyebrow, title, text, photo, crumbs, ctas=True):
 </section>
 '''
 
-def quote_form(title='Get your free quote', sub="Tell us what you need and we'll get back to you, usually the same day.", selected=None):
-    opts = ''.join(f'<option{" selected" if s["slug"] == selected else ""}>{s["title"]}</option>' for s in SERVICES)
-    opts += '<option>Storm / emergency repair</option><option>Not sure, need advice</option>'
+FORM_OPTIONS = ['Roof repair', 'New roof / re-roof', 'Flat roof', 'Fascia, soffit & guttering', 'Leadwork & flashing',
+                'Chimney flashing / leak', 'Roof cleaning & moss removal', 'Storm / emergency repair', 'Not sure, need advice']
+FORM_FOR = {'roof-repairs': 'Roof repair', 'new-roofs': 'New roof / re-roof', 'flat-roofs': 'Flat roof', 'fascia-soffits-guttering': 'Fascia, soffit & guttering',
+            'leadwork-flashing': 'Leadwork & flashing', 'roof-cleaning': 'Roof cleaning & moss removal'}
+
+def quote_form(title='Get your free quote', sub="Free, no-obligation quotes. Tell us what you need and we'll get back to you as soon as we can.", selected=None):
+    sel = FORM_FOR.get(selected)
+    opts = '<option value="" disabled' + ('' if sel else ' selected') + '>Choose a service</option>'
+    opts += ''.join(f'<option{" selected" if o == sel else ""}>{e(o)}</option>' for o in FORM_OPTIONS)
     return f'''<form class="qform" id="quote" data-key="{FORM_KEY}">
   <h3>{title}</h3>
   <p class="qsub">{sub}</p>
-  <label>Your name<input name="name" required autocomplete="name"></label>
-  <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="085 123 4567"></label>
-  <label><span>Email <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
-  <label>Town / area<input name="area" autocomplete="address-level2" placeholder="e.g. Swords"></label>
-  <label class="full">What do you need?<select name="service">{opts}</select></label>
-  <label class="full"><span>Details <span class="opt">(optional)</span></span><textarea name="msg" placeholder="Tell us about the roof and the problem"></textarea></label>
+  <label>Your name<input name="name" required autocomplete="name" placeholder="Full name"></label>
+  <label>Phone<span class="tel-in"><span>+353</span><input name="phone" type="tel" required autocomplete="tel-national" placeholder="85 123 4567" inputmode="tel"></span></label>
+  <label><span>Email <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+  <label>Town / area<input name="area" required autocomplete="address-level2" placeholder="e.g. Swords"></label>
+  <label class="full">What do you need?<select name="service" required>{opts}</select></label>
+  <label class="full"><span>Details <span class="opt">(optional)</span></span><textarea name="msg" placeholder="Tell us about the roof and the problem. You can send photos on WhatsApp."></textarea></label>
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn btn-orange full" type="submit">{icon('i-arrow')}Send my enquiry</button>
-  <button class="btn btn-wa full wa-send" type="button">{icon('i-wa')}Send it on WhatsApp instead</button>
+  <button class="btn btn-orange full" type="submit">{icon('i-arrow')}Get my free quote</button>
+  <button class="btn btn-wa full wa-send" type="button">{icon('i-wa')}Or send it on WhatsApp</button>
   <p class="form-status full" role="status" aria-live="polite"></p>
-  <p class="form-note full">Free, no-obligation quote. We never share your details.</p>
+  <ul class="form-trust full"><li>{icon('i-check')}Free quote</li><li>{icon('i-check')}No obligation</li><li>{icon('i-check')}Details never shared</li></ul>
 </form>'''
+
+def quote_section(title='Get a free roofing quote', text="Fill in the form and we'll get back to you. Prefer to talk? Call or WhatsApp us."):
+    return f'''<section class="quote-sec" id="get-quote">
+  <div class="wrap qs-grid">
+    <div>
+      <span class="eyebrow reveal">Free quote</span>
+      <h2 class="reveal d1">{title}</h2>
+      <p class="reveal d2">{text}</p>
+      <div class="qs-btns reveal d3">
+        <a href="tel:{PHONE_INTL}" class="btn btn-navy">{icon('i-phone')}Call {PHONE}</a>
+        <a href="https://wa.me/{WA}" target="_blank" rel="noopener" class="btn btn-wa">{icon('i-wa')}WhatsApp us</a>
+      </div>
+    </div>
+    <div class="reveal d1">{quote_form()}</div>
+  </div>
+</section>
+'''
 
 def svc_card(s, i=0):
     b = ''.join(f'<li>{icon("i-check")}{x}</li>' for x in s['bullets'])
@@ -566,6 +612,7 @@ def build_gallery():
   <button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous photo">&#8249;</button>
   <img alt=""><button class="nx" aria-label="Next photo">&#8250;</button><p></p>
 </div>
+{quote_section()}
 {cta_band()}'''
     page('gallery.html', f'Our Work | Roofing Projects in Dublin | {NAME}', 'Photos of new roofs, flat roofs, fascia, soffits, guttering and roof repairs by Outer City Roofing in Dublin.', '/gallery', 'gallery', main)
 
@@ -609,6 +656,7 @@ def build_about():
     <div class="map reveal d2"><iframe title="Map of Dublin" loading="lazy" src="https://www.google.com/maps?q=Dublin,Ireland&z=10&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>
+{quote_section()}
 {cta_band()}'''
     page('about.html', f'About Us | {NAME}, Dublin', 'Outer City Roofing is a Dublin roofing company: roof repairs, new roofs, flat roofs, fascia, soffits and guttering, with honest advice and tidy workmanship.', '/about', 'about', main)
 

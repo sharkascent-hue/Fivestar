@@ -16,12 +16,12 @@
 <meta property="og:image" content="https://5starhomeimprovements.ie/assets/og-image.jpg">
 <meta name="geo.region" content="IE-D">
 <meta name="geo.placename" content="Dublin">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/favicon-ie.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-ie.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=562ee002">
+<link rel="stylesheet" href="/assets/styles.css?v=ba87c36e">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RoofingContractor", "name": "Outer City Roofing", "description": "Roofing contractor in Dublin: roof repairs, new roofs, flat roofs, fascia, soffits and guttering.", "telephone": "+353851184881", "email": "Outercityroofing@gmail.com", "url": "https://5starhomeimprovements.ie/", "image": "https://5starhomeimprovements.ie/assets/og-image.jpg", "logo": "https://5starhomeimprovements.ie/assets/logo-navy.png", "areaServed": [{"@type": "City", "name": "Dublin"}, {"@type": "AdministrativeArea", "name": "County Dublin"}], "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Roofing services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Roof Repairs"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "New Roofs & Re-Roofing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Flat Roofs"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fascia, Soffits & Guttering"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Leadwork, Valleys & Flashing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Roof Cleaning & Treatment"}}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://5starhomeimprovements.ie/"}, {"@type": "ListItem", "position": 2, "name": "Roof Cleaning & Treatment", "item": "https://5starhomeimprovements.ie/roof-cleaning"}]}</script>
 </head>
@@ -48,6 +48,7 @@
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 </defs></svg>
+<div class="tricolour" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="topbar"><div class="wrap topbar-in">
   <span class="tb-area"><svg aria-hidden="true"><use href="#i-pin"/></svg>Roofing across Dublin &amp; surrounding areas · Free quotes</span>
   <span class="tb-links"><a href="mailto:Outercityroofing@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Outercityroofing@gmail.com</a><a href="https://wa.me/353851184881" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></span>
@@ -109,17 +110,17 @@
         <form class="qform" id="quote" data-key="20744ac7-7cdc-4171-ad32-ed36fd6c3110">
   <h3>Free quote</h3>
   <p class="qsub">Quick, no-obligation pricing.</p>
-  <label>Your name<input name="name" required autocomplete="name"></label>
-  <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="085 123 4567"></label>
-  <label><span>Email <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
-  <label>Town / area<input name="area" autocomplete="address-level2" placeholder="e.g. Swords"></label>
-  <label class="full">What do you need?<select name="service"><option>Roof Repairs</option><option>New Roofs & Re-Roofing</option><option>Flat Roofs</option><option>Fascia, Soffits & Guttering</option><option>Leadwork, Valleys & Flashing</option><option selected>Roof Cleaning & Treatment</option><option>Storm / emergency repair</option><option>Not sure, need advice</option></select></label>
-  <label class="full"><span>Details <span class="opt">(optional)</span></span><textarea name="msg" placeholder="Tell us about the roof and the problem"></textarea></label>
+  <label>Your name<input name="name" required autocomplete="name" placeholder="Full name"></label>
+  <label>Phone<span class="tel-in"><span>+353</span><input name="phone" type="tel" required autocomplete="tel-national" placeholder="85 123 4567" inputmode="tel"></span></label>
+  <label><span>Email <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+  <label>Town / area<input name="area" required autocomplete="address-level2" placeholder="e.g. Swords"></label>
+  <label class="full">What do you need?<select name="service" required><option value="" disabled>Choose a service</option><option>Roof repair</option><option>New roof / re-roof</option><option>Flat roof</option><option>Fascia, soffit &amp; guttering</option><option>Leadwork &amp; flashing</option><option>Chimney flashing / leak</option><option selected>Roof cleaning &amp; moss removal</option><option>Storm / emergency repair</option><option>Not sure, need advice</option></select></label>
+  <label class="full"><span>Details <span class="opt">(optional)</span></span><textarea name="msg" placeholder="Tell us about the roof and the problem. You can send photos on WhatsApp."></textarea></label>
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn btn-orange full" type="submit"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Send my enquiry</button>
-  <button class="btn btn-wa full wa-send" type="button"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send it on WhatsApp instead</button>
+  <button class="btn btn-orange full" type="submit"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Get my free quote</button>
+  <button class="btn btn-wa full wa-send" type="button"><svg aria-hidden="true"><use href="#i-wa"/></svg>Or send it on WhatsApp</button>
   <p class="form-status full" role="status" aria-live="polite"></p>
-  <p class="form-note full">Free, no-obligation quote. We never share your details.</p>
+  <ul class="form-trust full"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Free quote</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>No obligation</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Details never shared</li></ul>
 </form>
         <div class="side-box reveal"><h4>Our services</h4><ul class="side-svcs"><li><a href="/roof-repairs"><svg aria-hidden="true"><use href="#i-repair"/></svg>Roof Repairs</a></li><li><a href="/new-roofs"><svg aria-hidden="true"><use href="#i-roof"/></svg>New Roofs & Re-Roofing</a></li><li><a href="/flat-roofs"><svg aria-hidden="true"><use href="#i-flat"/></svg>Flat Roofs</a></li><li><a href="/fascia-soffits-guttering"><svg aria-hidden="true"><use href="#i-gutter"/></svg>Fascia, Soffits & Guttering</a></li><li><a href="/leadwork-flashing"><svg aria-hidden="true"><use href="#i-lead"/></svg>Leadwork, Valleys & Flashing</a></li><li><a href="/roof-cleaning" aria-current=page><svg aria-hidden="true"><use href="#i-clean"/></svg>Roof Cleaning & Treatment</a></li></ul></div>
         <div class="side-box reveal"><h4>Areas we cover</h4><div class="chips sm"><span>Dublin City</span><span>North Dublin</span><span>South Dublin</span><span>West Dublin</span><span>Fingal</span><span>Swords</span><span>Malahide</span><span>Blanchardstown</span><span>Lucan</span><span>Clondalkin</span></div></div>
@@ -170,6 +171,6 @@
 </div>
 <a class="fab-wa" href="https://wa.me/353851184881" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
-<script src="/assets/site.js?v=1916841d"></script>
+<script src="/assets/site.js?v=048df12e"></script>
 </body>
 </html>

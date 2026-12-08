@@ -10,7 +10,7 @@
       intro.classList.add('done'); body.classList.remove('loading');
       setTimeout(function(){intro.remove()},1100);
       try{sessionStorage.setItem('ocr-intro','1')}catch(e){}
-    },(reduce||shown)?250:3100);
+    },(reduce||shown)?250:3600);
   }
 
   // hero slideshow
@@ -82,7 +82,8 @@
     var status=form.querySelector('.form-status'), btn=form.querySelector('button[type=submit]');
     function details(){
       var d=new FormData(form);
-      return {name:d.get('name')||'',phone:d.get('phone')||'',email:d.get('email')||'',area:d.get('area')||'',service:d.get('service')||'',msg:d.get('msg')||''};
+      var ph=(d.get('phone')||'').trim(); if(ph&&!/^(\+|00)/.test(ph)) ph='+353 '+ph.replace(/^0/,'');
+      return {name:d.get('name')||'',phone:ph,email:d.get('email')||'',area:d.get('area')||'',service:d.get('service')||'',msg:d.get('msg')||''};
     }
     function asText(x){return 'Name: '+x.name+'\nPhone: '+x.phone+(x.email?'\nEmail: '+x.email:'')+'\nArea: '+x.area+'\nService: '+x.service+(x.msg?'\n\n'+x.msg:'')}
     function say(type,h){status.className='form-status full '+type; status.innerHTML=h}
